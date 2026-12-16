@@ -22,6 +22,20 @@
 
 html {
   scroll-behavior: smooth;
+  /* Lets height animate to "auto", used by the FAQ answers */
+  interpolate-size: allow-keywords;
+}
+
+/* FAQ answers glide open instead of jumping. Browsers without support just open instantly. */
+details::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition:
+    block-size 300ms ease-out,
+    content-visibility 300ms allow-discrete;
+}
+details[open]::details-content {
+  block-size: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {

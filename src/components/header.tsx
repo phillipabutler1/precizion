@@ -2,12 +2,23 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/button";
 import { nav, site } from "@/lib/site";
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+
+  // Soft shadow once the page scrolls under the header
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Lock page scroll and let Escape close the menu while it is open
   useEffect(() => {
@@ -22,7 +33,11 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/10 bg-white/90 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-40 border-b bg-white/90 backdrop-blur-md transition-[box-shadow,border-color] duration-300 ${
+        scrolled ? "border-transparent shadow-[0_6px_24px_-12px_rgba(59,34,48,0.25)]" : "border-ink/10"
+      }`}
+    >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-3 sm:px-8">
         <Link href="/" aria-label="Precizion home" className="shrink-0">
           <Image
@@ -37,13 +52,22 @@ export function Header() {
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-7 text-base font-semibold">
-            {nav.map((item) => (
-              <li key={item.label}>
-                <Link href={item.href} className="hover:text-rose-deep">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {nav.map((item) => {
+              const current = pathname === item.href;
+              return (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    aria-current={current ? "page" : undefined}
+                    className={`relative py-2 transition-colors duration-200 hover:text-rose-deep after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-rose-deep after:transition-transform after:duration-200 after:ease-out hover:after:scale-x-100 ${
+                      current ? "text-rose-deep after:scale-x-100" : "after:scale-x-0"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
@@ -73,10 +97,12 @@ export function Header() {
       </div>
 
       {/* Full-screen menu on phones and tablets, sits under the header bar */}
-      {open && (
-        <div
+      <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-full h-[calc(100dvh-100%)] overflow-y-auto bg-white lg:hidden"
+          inert={!open}
+          className={`absolute inset-x-0 top-full h-[calc(100dvh-100%)] overflow-y-auto bg-white transition-[opacity,transform] duration-300 ease-out lg:hidden ${
+            open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"
+          }`}
         >
           <nav aria-label="Mobile" className="px-5 pb-10 pt-2 sm:px-8">
             <ul className="divide-y divide-ink/10">
@@ -85,7 +111,10 @@ export function Header() {
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="flex items-center justify-between py-5 font-display text-3xl font-bold hover:text-rose-deep"
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    className={`flex items-center justify-between py-5 font-display text-3xl font-bold transition-colors duration-200 hover:text-rose-deep ${
+                      pathname === item.href ? "text-rose-deep" : ""
+                    }`}
                   >
                     {item.label}
                     <svg viewBox="0 0 20 24" className="h-5 w-4 text-pink" aria-hidden="true">
@@ -110,7 +139,6 @@ export function Header() {
             </p>
           </nav>
         </div>
-      )}
     </header>
   );
 }
