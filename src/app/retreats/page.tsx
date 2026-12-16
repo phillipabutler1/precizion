@@ -1,116 +1,106 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Button } from "@/components/button";
+import { PageHero, Section, Ticks } from "@/components/page-parts";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Pilates and Yoga Retreats for Women",
   description:
-    "Women-only Pilates and yoga retreats with physiotherapist Phillipa Butler, in Italy and with day retreats near Lincoln.",
+    "A women-only Pilates and yoga retreat in the Algarve, Portugal, with chartered physiotherapist Phillipa Butler, plus day retreats near Lincoln.",
 };
 
-const gallery = [
-  { src: "/images/tara-pool.jpg", alt: "A pool among olive trees and hills at Tara Nature Retreat", w: 1000, h: 667 },
-  { src: "/images/tara-pergola.jpg", alt: "An outdoor dining table under a wooden pergola", w: 1000, h: 667 },
-  { src: "/images/tara-bedroom.jpg", alt: "A bright bedroom with beamed ceiling and terracotta floor", w: 1000, h: 750 },
-];
-
 const included = [
-  "Daily Pilates and yoga with Phillipa",
-  "Time to rest, walk and explore",
-  "Shared meals with the group",
-  "A small, women-only group",
+  "7 nights in an ensuite room at One Life Lodge",
+  "Three plant-based meals a day, cooked by the lodge chef",
+  "Two or three movement sessions a day with Phillipa",
+  "Time for walks, the beach, the pool and rest",
 ];
 
 export default function RetreatsPage() {
   return (
     <>
-      <section className="relative isolate">
-        <div className="relative h-[55vh] min-h-80">
-          <Image
-            src="/images/tara-yoga-deck.jpg"
-            alt="A wooden yoga deck under the trees at Tara Nature Retreat in Italy"
-            fill
-            loading="eager"
-            sizes="100vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="relative mx-auto -mt-24 max-w-6xl px-5 sm:px-8">
-          <div className="max-w-xl rounded-3xl bg-white p-7 shadow-[0_20px_50px_-20px_rgba(59,34,48,0.35)] sm:p-10">
-            <h1 className="text-[2.5rem] leading-[1.05] sm:text-5xl">Retreats</h1>
-            <p className="mt-4 text-lg text-ink-soft">
-              Step away from everyday life for movement, good food and rest, in a small group of women led by a
-              chartered physiotherapist.
+      <PageHero
+        title="Retreats"
+        intro="A week away for movement, good food and rest, in a small group of women led by a chartered physiotherapist."
+        image={{
+          src: "/images/algarve-lodge-pool.jpg",
+          alt: "The pool and gardens at One Life Lodge in the Algarve",
+          width: 1600,
+          height: 1067,
+        }}
+      >
+        <Button href={site.links.retreatBooking}>Book your place</Button>
+      </PageHero>
+
+      {/* TODO: confirm dates and price are still current */}
+      <Section title="ONE LIFE Retreat, Algarve">
+        <div className="grid gap-10 md:grid-cols-2">
+          <div>
+            <dl className="grid grid-cols-2 gap-3">
+              {[
+                ["When", "10 to 17 September 2027"],
+                ["Where", "Burgau, near Lagos, Portugal"],
+                ["Price", "From £1,475"],
+                ["Who", "Women, all levels welcome"],
+              ].map(([k, v]) => (
+                <div key={k} className="rounded-2xl bg-blush p-4">
+                  <dt className="text-sm text-ink-soft">{k}</dt>
+                  <dd className="mt-1 font-semibold">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <h3 className="mt-10 text-2xl">What&apos;s included</h3>
+            <div className="mt-4">
+              <Ticks items={included} />
+            </div>
+            <p className="mt-6 text-base text-ink-soft">
+              Flights to Faro, transfers and travel insurance are not included.
             </p>
           </div>
-        </div>
-      </section>
-
-      <section className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 md:grid-cols-2 md:py-24">
-        <div>
-          <h2 className="text-[2rem] sm:text-4xl">Tara Nature Retreat, Italy</h2>
-          <p className="mt-4 text-lg text-ink-soft">
-            A week in the green hills of central Italy, with a yoga deck in the trees, a pool among the olive
-            groves and simple, characterful rooms.
-          </p>
-          <ul className="mt-6 space-y-3">
-            {included.map((i) => (
-              <li key={i} className="flex items-center gap-3">
-                <svg viewBox="0 0 20 24" className="h-5 w-4 shrink-0" aria-hidden="true">
-                  <polygon points="0,0 20,0 0,24" fill="#DA477E" />
-                </svg>
-                <span className="font-semibold">{i}</span>
-              </li>
-            ))}
-          </ul>
-          {/* TODO: add next dates and price once confirmed */}
-          <p className="mt-6 rounded-2xl bg-blush p-4 text-base">
-            Next retreat dates are coming soon. Register your interest to hear first.
-          </p>
-          <div className="mt-6">
-            <Button href={site.links.contact}>Register your interest</Button>
+          <div className="grid gap-3">
+            <Image
+              src="/images/algarve-sea-view.jpg"
+              alt="Sun loungers on a terrace looking out to sea"
+              width={1600}
+              height={1196}
+              sizes="(min-width: 768px) 45vw, 100vw"
+              className="aspect-[4/3] w-full rounded-3xl object-cover"
+            />
+            <Image
+              src="/images/algarve-terrace.jpg"
+              alt="The terrace and pool at One Life Lodge"
+              width={1600}
+              height={1067}
+              sizes="(min-width: 768px) 45vw, 100vw"
+              className="aspect-[16/9] w-full rounded-3xl object-cover"
+            />
           </div>
         </div>
-        <ul className="grid grid-cols-2 gap-3">
-          {gallery.map((g, i) => (
-            <li key={g.src} className={i === 0 ? "col-span-2" : ""}>
-              <Image
-                src={g.src}
-                alt={g.alt}
-                width={g.w}
-                height={g.h}
-                sizes="(min-width: 768px) 25vw, 50vw"
-                className={`w-full rounded-2xl object-cover ${i === 0 ? "aspect-[16/9]" : "aspect-square"}`}
-              />
-            </li>
-          ))}
-        </ul>
-      </section>
+      </Section>
 
-      <section className="bg-studio py-16 md:py-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <h2 className="text-[2rem] sm:text-4xl">Day retreats near Lincoln</h2>
-          <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-            A full day of Pilates, yoga and relaxation with lunch included, close to home. Perfect if you
-            can&apos;t get away for a week.
-          </p>
-          {/* TODO: add next day retreat date, time and price */}
-          <div className="mt-6">
-            <Button href={site.links.contact} variant="secondary">
-              Ask about the next day retreat
-            </Button>
-          </div>
+      <Section
+        title="Booking and cancellations"
+        intro="A £500 deposit secures your place and is non-refundable. The balance is due 12 weeks before the retreat, and there are no refunds after that, so please take out travel insurance. Full terms are sent when you book."
+        tint
+      >
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Button href={site.links.retreatBooking}>Book your place</Button>
+          <Button href={`mailto:${site.contact.email}?subject=Retreat`} variant="secondary">
+            Ask a question
+          </Button>
         </div>
-      </section>
+      </Section>
 
-      <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
-        <h2 className="text-[2rem] sm:text-4xl">Booking and cancellations</h2>
-        <p className="mt-4 max-w-2xl text-ink-soft">
-          A deposit secures your place, with the balance due before the retreat. Deposits are non-refundable,
-          so we strongly recommend travel insurance. Full terms are sent when you book.
-        </p>
-      </section>
+      {/* TODO: confirm the 16 May 2027 day retreat, its time, place and price */}
+      <Section
+        title="Can't get away for a week?"
+        intro="Day retreats near Lincoln give you a full day of Pilates, yoga and relaxation, with lunch included. The next one is on 16 May 2027."
+      >
+        <Button href={`mailto:${site.contact.email}?subject=Day retreat`} variant="secondary">
+          Ask about the day retreat
+        </Button>
+      </Section>
     </>
   );
 }

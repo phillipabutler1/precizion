@@ -39,11 +39,6 @@ export async function Footer() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href={site.links.contact} className="hover:text-white hover:underline">
-                Contact
-              </Link>
-            </li>
           </ul>
         </nav>
 
@@ -68,6 +63,11 @@ export async function Footer() {
             <li>
               <a href={site.social.youtube} className="hover:text-white hover:underline">
                 YouTube
+              </a>
+            </li>
+            <li>
+              <a href={site.links.podcast} className="hover:text-white hover:underline">
+                Moving Through Menopause podcast
               </a>
             </li>
           </ul>

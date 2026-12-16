@@ -2,39 +2,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button, TextLink } from "@/components/button";
 import { GhlFormEmbed } from "@/components/ghl-form-embed";
-import { Timetable } from "@/components/timetable";
 import { credentials, site } from "@/lib/site";
-
-const benefits = [
-  {
-    title: "Move with less pain",
-    text: "Gentle, progressive exercise chosen by a physiotherapist, so you build strength without flaring things up.",
-  },
-  {
-    title: "Get back to what you love",
-    text: "Walking, gardening, playing with grandchildren, travelling. Classes are built around the everyday things that matter.",
-  },
-  {
-    title: "Enjoy exercise again",
-    text: "No gym intimidation and no pressure. Friendly classes where every move comes with an easier and a harder option.",
-  },
-  {
-    title: "Feel strong through menopause",
-    text: "Strength, balance and mobility work for the changes midlife brings, from stiff joints to bone health.",
-  },
-];
 
 const offers = [
   {
     title: "Live online classes",
     text: "Pilates and yoga on Zoom, live with Phillipa, from your own living room. Your first class is free.",
-    href: site.links.freeClass,
-    cta: "Book your free class",
+    href: site.links.classes,
+    cta: "Your first class is free",
     image: "/images/online-class-at-home.jpg",
     alt: "Phillipa exercising with hand weights in her kitchen, following a class on her laptop",
   },
   {
-    title: "Pilates near Lincoln",
+    title: "Classes near Lincoln",
     text: "Small in-person classes in Bassingham and Carlton le Moorland, where a physio can adjust each exercise for you.",
     href: site.links.classes,
     cta: "See the timetable",
@@ -53,7 +33,7 @@ const offers = [
     title: "Video library membership",
     text: "On-demand Pilates, yoga and mindful movement classes to follow whenever it suits you.",
     href: site.links.membership,
-    cta: "Explore membership",
+    cta: "Start a free trial",
     image: "/images/video-library-lunge.jpg",
     alt: "Phillipa in a low lunge with her hands together",
   },
@@ -80,8 +60,8 @@ export default function Home() {
               Movement to make midlife the time of your life
             </h1>
             <p className="mt-5 max-w-xl text-lg text-ink-soft sm:text-xl">
-              Get stronger, move more comfortably and feel at home in your body again. Classes online and
-              near Lincoln, led by Phillipa Butler.
+              Get stronger, move with less pain and feel at home in your body again. Online and near
+              Lincoln.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Button href={site.links.reset}>Start the free 5-Day Reset</Button>
@@ -128,30 +108,6 @@ export default function Home() {
             />
           </div>
         </div>
-      </section>
-
-      {/* Who it's for */}
-      <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-28">
-        <div className="max-w-2xl">
-          <h2 className="text-[2rem] sm:text-5xl">Movement is medicine</h2>
-          <p className="mt-4 text-lg text-ink-soft sm:text-xl">
-            Midlife can bring new aches, stiffness and changes you didn&apos;t expect. The right kind of
-            movement helps you stay strong, steady and active for years to come.
-          </p>
-        </div>
-        <ul className="mt-10 grid gap-x-12 gap-y-8 sm:grid-cols-2 md:mt-12 md:gap-y-10">
-          {benefits.map((b) => (
-            <li key={b.title} className="flex gap-4">
-              <svg viewBox="0 0 20 24" className="mt-1.5 h-6 w-5 shrink-0" aria-hidden="true">
-                <polygon points="0,0 20,0 0,24" fill="#DA477E" />
-              </svg>
-              <div>
-                <h3 className="text-2xl">{b.title}</h3>
-                <p className="mt-2 text-ink-soft">{b.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
       </section>
 
       {/* 5-Day Reset: the main offer, so it sits high on the page */}
@@ -238,24 +194,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* This week's classes */}
-      <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-28">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <h2 className="text-[2rem] sm:text-5xl">Classes this week</h2>
-            <p className="mt-4 text-lg text-ink-soft sm:text-xl">
-              Live online, or in person in Bassingham and Carlton le Moorland, just outside Lincoln.
-            </p>
-          </div>
-          <TextLink href={site.links.classes} className="shrink-0">
-            Full timetable and prices
-          </TextLink>
-        </div>
-        <div className="mt-8 rounded-3xl bg-studio p-3 sm:p-4">
-          <Timetable compact />
-        </div>
-      </section>
-
       {/* Meet Phillipa */}
       <section id="meet-phillipa" className="scroll-mt-20 bg-blush py-16 md:py-28">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 sm:px-8 md:grid-cols-[1fr_0.8fr] md:gap-12">
@@ -266,10 +204,6 @@ export default function Home() {
               I&apos;m a chartered physiotherapist with many years in the NHS and private practice, and a
               Pilates and yoga teacher. I help women in midlife beat pain, feel stronger and get back to
               the things they love.
-            </p>
-            <p className="mt-4 text-ink-soft">
-              Every class is planned with a physio&apos;s eye, so you get exercise that is safe for your body
-              and still challenging enough to make a difference.
             </p>
             <ul className="mt-8 grid grid-cols-2 gap-3">
               {credentials.map((c) => (
@@ -308,51 +242,11 @@ export default function Home() {
           <div className="max-w-md rounded-3xl bg-white p-7 shadow-[0_20px_50px_-20px_rgba(59,34,48,0.35)] sm:p-10">
             <h2 className="text-[2rem] sm:text-4xl">Retreats</h2>
             <p className="mt-4 text-ink-soft">
-              Women-only movement retreats in Italy and Portugal, plus day retreats near Lincoln. Daily
-              Pilates and yoga, good food and time to rest.
+              A week of Pilates, yoga and rest in the Algarve, or a day retreat close to home. Small,
+              women-only groups.
             </p>
             <TextLink href={site.links.retreats} className="mt-6 inline-block">
               See upcoming retreats
-            </TextLink>
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials: placeholders until real, permitted quotes are added */}
-      <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-28">
-        <h2 className="text-[2rem] sm:text-5xl">What clients say</h2>
-        <ul className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8 md:mx-0 md:mt-10 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0">
-          {[1, 2, 3].map((n) => (
-            <li
-              key={n}
-              className="w-[80%] shrink-0 snap-start rounded-3xl border-2 border-dashed border-ink/20 p-6 text-base text-ink-soft md:w-auto"
-              role="note"
-            >
-              Add a real client quote and first name here, with their permission.
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Podcast */}
-      <section className="bg-studio py-16 md:py-28">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 md:grid-cols-2">
-          <Image
-            src="/images/moving-through-menopause-podcast-wide.png"
-            alt="Moving Through Menopause with Phillipa Butler, menopause physio"
-            width={1600}
-            height={900}
-            sizes="(min-width: 768px) 45vw, 100vw"
-            className="w-full rounded-3xl"
-          />
-          <div>
-            <h2 className="text-[2rem] sm:text-5xl">Moving Through Menopause</h2>
-            <p className="mt-4 text-lg text-ink-soft sm:text-xl">
-              Phillipa&apos;s podcast, with doctors, physios, nutritionists and coaches on staying active,
-              strong and well through menopause and beyond.
-            </p>
-            <TextLink href={site.links.podcast} className="mt-6 inline-block">
-              Listen to the podcast
             </TextLink>
           </div>
         </div>

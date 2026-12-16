@@ -1,11 +1,12 @@
 import { timetable } from "@/lib/site";
 
-const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+const allDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const days = allDays.filter((d) => timetable.some((s) => s.day === d));
 
 /** Weekly timetable grouped by day. Stacks on phones, five columns on desktop. */
 export function Timetable({ compact = false }: { compact?: boolean }) {
   return (
-    <ol className={`grid gap-3 ${compact ? "sm:grid-cols-2 lg:grid-cols-5" : "md:grid-cols-5"}`}>
+    <ol className={`grid gap-3 ${compact ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-2 lg:grid-cols-4"}`}>
       {days.map((day) => {
         const slots = timetable.filter((s) => s.day === day);
         return (

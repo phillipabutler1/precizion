@@ -12,16 +12,21 @@ export const site = {
   links: {
     // TODO: GHL calendar link for the free first online class
     freeClass: "#book-free-class",
-    // TODO: GHL calendar link for consultations
     consultation: "/consultations",
+    // TODO: GHL calendar links
+    bookConsultation: "#book-consultation",
+    bookClass: "#book-class",
+    joinMembership: "#join-membership",
+    videoTrial: "#video-trial",
     classes: "/classes",
     membership: "/membership",
     reset: "/#five-day-reset",
     retreats: "/retreats",
     about: "/#meet-phillipa",
     contact: "/contact",
-    // TODO: podcast link (Spotify / Apple Podcasts)
-    podcast: "#",
+    retreatBooking: "https://forms.gle/vutRYwBCEkJy1KgZ8",
+    podcast: "https://podcasts.apple.com/gb/podcast/moving-through-menopause/id1517220584",
+    spotify: "https://open.spotify.com/show/2mlCdSKHfsPh6gcPzp7JP5",
     privacy: "/privacy",
     terms: "/terms",
   },
@@ -34,8 +39,9 @@ export const site = {
   },
 
   contact: {
-    // TODO: confirm contact details
-    email: "hello@precizion.co.uk",
+    email: "hi@precizion.co.uk",
+    // TODO: WhatsApp number in international format, e.g. 447700900000
+    whatsapp: "",
     area: "Lincoln, UK",
   },
 
@@ -57,22 +63,25 @@ export const credentials = [
   "Certified Meditation teacher",
 ];
 
-// From the latest timetable graphic. TODO: confirm times and venues are current.
-export type ClassSlot = { day: string; time: string; name: string; where: "Online" | "Bassingham" | "Carlton le Moorland" };
+// From the current class pages on precizion.co.uk. TODO: confirm which in-person classes also stream on Zoom.
+export type ClassSlot = { day: string; time: string; name: string; where: string };
 export const timetable: ClassSlot[] = [
-  { day: "Monday", time: "7:15pm", name: "Hatha Yoga, mixed ability", where: "Online" },
-  { day: "Tuesday", time: "9:00am", name: "Mixed Ability Pilates", where: "Online" },
+  { day: "Monday", time: "7:15pm", name: "Hatha Yoga", where: "Online" },
   { day: "Wednesday", time: "11:30am", name: "Beginner Pilates", where: "Carlton le Moorland" },
   { day: "Thursday", time: "10:00am", name: "Mixed Ability Pilates", where: "Bassingham" },
-  { day: "Thursday", time: "11:15am", name: "Beginner Pilates", where: "Bassingham" },
   { day: "Thursday", time: "6:30pm", name: "Mixed Ability Pilates", where: "Carlton le Moorland" },
   { day: "Friday", time: "9:00am", name: "Mixed Ability Pilates", where: "Online" },
 ];
 
+export const venues = [
+  { name: "Carlton-le-Moorland Village Hall", postcode: "LN5 9HP" },
+  { name: "Hammond Hall, Bassingham", postcode: "LN5 9HQ" },
+];
+
 export const nav = [
-  { label: "Classes", href: site.links.classes },
-  { label: "Consultations", href: site.links.consultation },
-  { label: "5-Day Reset", href: site.links.reset },
-  { label: "Retreats", href: site.links.retreats },
-  { label: "About", href: site.links.about },
+  { label: "Classes", href: "/classes" },
+  { label: "Consultations", href: "/consultations" },
+  { label: "Retreats", href: "/retreats" },
+  { label: "Video library", href: "/membership" },
+  { label: "Contact", href: "/contact" },
 ];
