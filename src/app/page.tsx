@@ -180,7 +180,7 @@ export default function Home() {
                   <p className="mt-2 flex-1 text-base text-ink-soft">{o.text}</p>
                   <Link
                     href={o.href}
-                    className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-blush px-5 text-base font-bold text-rose-deep hover:bg-pink hover:text-white"
+                    className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-blush px-5 text-base font-bold text-rose-deep transition-[transform,background-color,color] duration-150 hover:bg-pink hover:text-white active:scale-[0.97]"
                   >
                     {o.cta}
                   </Link>
