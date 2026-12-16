@@ -39,6 +39,7 @@ Deploy by pushing to the GitHub repo linked to the Vercel project.
 - [ ] Phillipa's bio in her own words, HCPC registration number, company number
 - [ ] Real client testimonials (with permission)
 - [ ] Contact email, social links, podcast link
-- [ ] Pages: classes, consultations, membership, retreats, contact, privacy, terms
+- [x] Pages: classes, retreats
+- [ ] Pages: consultations, membership, retreats, contact, privacy, terms
 - [ ] 301 redirects from old WordPress URLs (`next.config.ts` → `redirects()`)
 - [ ] Cookie consent banner (GHL form is set to respect host-site consent)

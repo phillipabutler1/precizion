@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Footer } from "@/components/footer";
+import { Header } from "@/components/header";
+import { MobileCtaBar } from "@/components/mobile-cta-bar";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -41,7 +44,18 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-GB" className={`${quicksand.variable} ${nunitoSans.variable} antialiased`}>
-      <body className="flex min-h-screen flex-col">{children}</body>
+      <body className="flex min-h-screen flex-col">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-bold">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <Footer />
+        <div className="h-[84px] bg-ink sm:hidden" aria-hidden="true" />
+        <MobileCtaBar />
+      </body>
     </html>
   );
 }
