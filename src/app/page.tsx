@@ -78,7 +78,7 @@ export default function Home() {
                 className="h-12 w-12 rounded-full object-cover ring-2 ring-white"
               />
               <p className="text-base leading-snug">
-                <span className="font-bold">Phillipa Butler MSc MCSP</span>
+                <span className="font-bold">Phillipa Butler MCSP</span>
                 <br />
                 <span className="text-ink-soft">HCPC-registered physiotherapist</span>
               </p>
@@ -199,11 +199,13 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 sm:px-8 md:grid-cols-[1fr_0.8fr] md:gap-12">
           <div className="order-2 md:order-1">
             <h2 className="text-[2rem] sm:text-5xl">Meet Phillipa</h2>
-            {/* TODO: replace with Phillipa's own words */}
             <p className="mt-4 text-lg text-ink-soft sm:text-xl">
-              I&apos;m a chartered physiotherapist with many years in the NHS and private practice, and a
-              Pilates and yoga teacher. I help women in midlife beat pain, feel stronger and get back to
-              the things they love.
+              I&apos;ve been a physiotherapist for over 30 years, in the NHS and private practice. I help
+              women in midlife beat pain, feel stronger and get back to the things they love.
+            </p>
+            <p className="mt-4 text-ink-soft">
+              Movement runs in my family: my dad coached Olympic athletes. When back pain and then
+              menopause caught up with me, Pilates and yoga got me moving again.
             </p>
             <ul className="mt-8 grid grid-cols-2 gap-3">
               {credentials.map((c) => (

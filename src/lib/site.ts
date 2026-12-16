@@ -40,27 +40,32 @@ export const site = {
 
   contact: {
     email: "hi@precizion.co.uk",
-    // TODO: WhatsApp number in international format, e.g. 447700900000
-    whatsapp: "",
+    whatsapp: "447570089150",
     area: "Lincoln, UK",
   },
 
   social: {
-    // TODO: real profile links
-    facebook: "#",
-    instagram: "#",
-    youtube: "#",
+    facebook: "https://www.facebook.com/precizionltd",
+    instagram: "https://www.instagram.com/precizion.uk",
+    youtube: "https://www.youtube.com/channel/UCudDlTqNQujy06Bk73nBdPA",
+    linkedin: "https://www.linkedin.com/company/precizionltd/",
+  },
+
+  company: {
+    name: "Precizion Ltd",
+    number: "12435069",
+    office: "16 Dorchester Way, North Hykeham, Lincoln, LN6 9HH",
   },
 } as const;
 
-// Taken from her course materials (MSc MCSP HCPC APPI AACP). TODO: confirm with Phillipa.
+// From her "About" page on the old site. TODO: confirm with Phillipa.
 export const credentials = [
-  "Chartered Physiotherapist (MCSP)",
+  "Chartered Physiotherapist since 1988",
   "HCPC registered",
-  "MSc qualified",
-  "APPI Pilates teacher",
+  "APPI Mat and Reformer Pilates",
   "200-hour Hatha Yoga teacher",
-  "Certified Meditation teacher",
+  "Menopause and pelvic health training",
+  "Hypopressives, levels 1 to 3",
 ];
 
 // From the current class pages on precizion.co.uk. TODO: confirm which in-person classes also stream on Zoom.

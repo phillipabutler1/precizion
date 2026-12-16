@@ -17,7 +17,7 @@ export default function ContactPage() {
       >
         <Button href={`mailto:${site.contact.email}`}>Email {site.contact.email}</Button>
         {site.contact.whatsapp && (
-          <Button href={`https://wa.me/${site.contact.whatsapp}`} variant="secondary">
+          <Button href={`https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent("Hi Phillipa, my name is ")}`} variant="secondary">
             Message on WhatsApp
           </Button>
         )}

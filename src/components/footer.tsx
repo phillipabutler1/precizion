@@ -51,6 +51,11 @@ export async function Footer() {
               </a>
             </li>
             <li>
+              <a href={`https://wa.me/${site.contact.whatsapp}`} className="hover:text-white hover:underline">
+                WhatsApp
+              </a>
+            </li>
+            <li>
               <a href={site.social.facebook} className="hover:text-white hover:underline">
                 Facebook
               </a>
@@ -66,6 +71,11 @@ export async function Footer() {
               </a>
             </li>
             <li>
+              <a href={site.social.linkedin} className="hover:text-white hover:underline">
+                LinkedIn
+              </a>
+            </li>
+            <li>
               <a href={site.links.podcast} className="hover:text-white hover:underline">
                 Moving Through Menopause podcast
               </a>
@@ -77,7 +87,8 @@ export async function Footer() {
       <div className="border-t border-white/15">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-sm sm:px-8">
           <p>
-            © {year} Precizion Ltd. {/* TODO: add company number and HCPC registration */}
+            © {year} {site.company.name}. Registered in England and Wales, company number{" "}
+            {site.company.number}.
           </p>
           <ul className="flex gap-6">
             <li>

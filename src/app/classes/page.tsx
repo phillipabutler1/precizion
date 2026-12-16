@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Button, TextLink } from "@/components/button";
 import { CtaBand, PageHero, PriceCards, Section } from "@/components/page-parts";
+import { FaqList } from "@/components/faq";
 import { Timetable } from "@/components/timetable";
 import { site, venues } from "@/lib/site";
 
@@ -36,6 +37,30 @@ const prices = [
     detail: "Every live class, every week, plus all recordings.",
     cta: "Join",
     href: site.links.joinMembership,
+  },
+];
+
+// TODO: confirm the minimum membership term (old FAQ says 3 months, old terms only mention 30 days' notice)
+const faqs = [
+  {
+    q: "I've never done Pilates. Can I join?",
+    a: "Yes. Start with Beginner Pilates, where we build the basics slowly. If you have pain, an injury or a medical condition, book a consultation first so Phillipa can make sure classes are right for you.",
+  },
+  {
+    q: "What do I need to do before my first class?",
+    a: "When you book, you'll fill in a short health form. Tell us about any changes to your health so Phillipa can adapt the exercises for you.",
+  },
+  {
+    q: "How do online classes work?",
+    a: "You'll get an email with a Zoom link. You just need a mat, a little space and a phone, tablet or laptop where you can see the screen.",
+  },
+  {
+    q: "What if I miss a class?",
+    a: "Members get a recording of their class, so you can catch up at home whenever suits you.",
+  },
+  {
+    q: "How do I cancel my membership?",
+    a: "Email us with 30 days' notice. There's no other paperwork.",
   },
 ];
 
@@ -85,6 +110,10 @@ export default function ClassesPage() {
             <span className="text-ink-soft">Live on Zoom, from home</span>
           </li>
         </ul>
+      </Section>
+
+      <Section title="Questions" tint>
+        <FaqList items={faqs} />
       </Section>
 
       <CtaBand
