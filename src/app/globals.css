@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/*
+  Precizion brand tokens
+  - rose / pink come straight from the logo
+  - rose-deep is the logo rose darkened so white button text passes WCAG AA
+  - studio is the grey of Phillipa's photo-shoot backdrop, so cut-outs sit naturally on it
+*/
+@theme {
+  --color-pink: #f780be;
+  --color-rose: #da477e;
+  --color-rose-deep: #c2366d;
+  --color-blush: #fcedf4;
+  --color-studio: #e9ebec;
+  --color-ink: #3b2230;
+  --color-ink-soft: #6a5260;
+  --color-sky: #20a0d0;
+
+  --font-display: var(--font-quicksand), ui-rounded, system-ui, sans-serif;
+  --font-sans: var(--font-nunito-sans), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-sky);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* One orchestrated moment: the hero triangles settle in on load */
+@keyframes settle-top {
+  from {
+    transform: translate(-6%, -8%);
+    opacity: 0;
+  }
+}
+@keyframes settle-bottom {
+  from {
+    transform: translate(-6%, 8%);
+    opacity: 0;
+  }
+}
+.hero-mark-top {
+  animation: settle-top 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.hero-mark-bottom {
+  animation: settle-bottom 900ms 120ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}

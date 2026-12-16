@@ -1,0 +1,56 @@
+/**
+ * Site-wide settings. Everything marked TODO needs a real value before launch.
+ * Booking links point at GoHighLevel calendars; paste each calendar's public link here.
+ */
+export const site = {
+  name: "Precizion Pilates & Yoga",
+  owner: "Phillipa Butler",
+  url: "https://precizion.co.uk",
+  description:
+    "Physiotherapist-led Pilates and yoga for women in midlife, online and in Lincoln. Start with the free 5-Day Reset.",
+
+  links: {
+    // TODO: GHL calendar link for the free first online class
+    freeClass: "#book-free-class",
+    // TODO: GHL calendar link for consultations
+    consultation: "/consultations",
+    classes: "/classes",
+    membership: "/membership",
+    reset: "#five-day-reset",
+    retreats: "/retreats",
+    about: "#meet-phillipa",
+    contact: "/contact",
+    // TODO: podcast link (Spotify / Apple Podcasts)
+    podcast: "#",
+    privacy: "/privacy",
+    terms: "/terms",
+  },
+
+  ghl: {
+    // Phillipa's white-labelled GHL domain
+    domain: "https://link.precizion.co.uk",
+    // GHL form "Healthy Ageing Lead Magnet" (the 5-Day Reset sign-up)
+    resetFormId: "XvAtQBWD79s7jbca4cIL",
+  },
+
+  contact: {
+    // TODO: confirm contact details
+    email: "hello@precizion.co.uk",
+    area: "Lincoln, UK",
+  },
+
+  social: {
+    // TODO: real profile links
+    facebook: "#",
+    instagram: "#",
+    youtube: "#",
+  },
+} as const;
+
+export const nav = [
+  { label: "Classes", href: site.links.classes },
+  { label: "Consultations", href: site.links.consultation },
+  { label: "5-Day Reset", href: site.links.reset },
+  { label: "Retreats", href: site.links.retreats },
+  { label: "About", href: site.links.about },
+];
