@@ -297,8 +297,8 @@ export default function Home() {
       <section className="relative isolate md:py-36">
         <div className="relative h-72 sm:h-96 md:absolute md:inset-0 md:h-auto">
           <Image
-            src="/images/tara-pool.jpg"
-            alt="A pool surrounded by olive trees and rolling hills at the Tara retreat in Italy"
+            src="/images/tara-yoga-deck.jpg"
+            alt="A wooden yoga deck under the trees at Tara Nature Retreat in Italy"
             fill
             sizes="100vw"
             className="object-cover"

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const gallery = [
-  { src: "/images/tara-yoga-deck.jpg", alt: "A wooden yoga deck among trees at Tara Nature Retreat", w: 1800, h: 1200 },
+  { src: "/images/tara-pool.jpg", alt: "A pool among olive trees and hills at Tara Nature Retreat", w: 1000, h: 667 },
   { src: "/images/tara-pergola.jpg", alt: "An outdoor dining table under a wooden pergola", w: 1000, h: 667 },
   { src: "/images/tara-bedroom.jpg", alt: "A bright bedroom with beamed ceiling and terracotta floor", w: 1000, h: 750 },
 ];
@@ -28,8 +28,8 @@ export default function RetreatsPage() {
       <section className="relative isolate">
         <div className="relative h-[55vh] min-h-80">
           <Image
-            src="/images/tara-pool.jpg"
-            alt="A pool among olive trees and hills at Tara Nature Retreat in Italy"
+            src="/images/tara-yoga-deck.jpg"
+            alt="A wooden yoga deck under the trees at Tara Nature Retreat in Italy"
             fill
             loading="eager"
             sizes="100vw"
