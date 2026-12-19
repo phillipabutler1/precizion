@@ -113,11 +113,11 @@ export function Ticks({ items }: { items: string[] }) {
 
 export function CtaBand({ title, text, cta, href }: { title: string; text: string; cta: string; href: string }) {
   return (
-    <section className="bg-pink text-ink">
+    <section className="bg-pink text-wine">
       <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-5 py-16 sm:px-8 md:flex-row md:items-center md:justify-between">
         <div>
           <h2 className="text-[2rem] sm:text-4xl">{title}</h2>
-          <p className="mt-3 text-lg text-ink/80">{text}</p>
+          <p className="mt-3 text-lg text-wine">{text}</p>
         </div>
         <Button href={href} className="w-full shrink-0 sm:w-auto">
           {cta}
