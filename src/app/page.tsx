@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button, TextLink } from "@/components/button";
+import { CtaBand } from "@/components/page-parts";
 import { GhlFormEmbed } from "@/components/ghl-form-embed";
 import { credentials, site } from "@/lib/site";
 
@@ -20,14 +21,6 @@ const offers = [
     cta: "See the timetable",
     image: "/images/pilates-band-kneeling.jpg",
     alt: "Phillipa kneeling on a mat, stretching with a resistance band",
-  },
-  {
-    title: "One-to-one consultations",
-    text: "A private session in person or online for back pain, an injury, or a programme designed around your body.",
-    href: site.links.consultation,
-    cta: "Book a consultation",
-    image: "/images/consultation-bridge-block.jpg",
-    alt: "Phillipa demonstrating a supported single-leg bridge using a yoga block",
   },
   {
     title: "Video library membership",
@@ -155,12 +148,12 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <h2 className="max-w-2xl text-[2rem] sm:text-5xl">Ways to move with Phillipa</h2>
           <p className="mt-4 max-w-2xl text-lg text-ink-soft sm:text-xl">
-            Join a class, come for a one-to-one session, or follow along at home whenever it suits you.
+            Join a live class online, come to a class near Lincoln, or follow along at home whenever it suits you.
           </p>
           {/* Swipeable on phones, four-up grid on larger screens */}
           <ul
             aria-label="Ways to work with Phillipa"
-            className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-4 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:mt-12 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4"
+            className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-4 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:mt-12 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0"
           >
             {offers.map((o) => (
               <li
@@ -172,7 +165,7 @@ export default function Home() {
                   alt={o.alt}
                   width={600}
                   height={500}
-                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 45vw, 80vw"
+                  sizes="(min-width: 768px) 33vw, 80vw"
                   className="aspect-[6/5] w-full object-cover"
                 />
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
@@ -189,7 +182,7 @@ export default function Home() {
             ))}
           </ul>
           <p className="mt-2 text-sm text-ink-soft md:hidden" aria-hidden="true">
-            Swipe to see all four
+            Swipe to see more
           </p>
         </div>
       </section>
@@ -215,7 +208,7 @@ export default function Home() {
               ))}
             </ul>
             <div className="mt-8">
-              <TextLink href={site.links.consultation}>Book a consultation with Phillipa</TextLink>
+              <TextLink href={site.links.classes}>See the classes</TextLink>
             </div>
           </div>
           <Image
@@ -254,20 +247,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Final call to action */}
-      <section className="bg-rose-deep text-white">
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-5 py-16 sm:px-8 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h2 className="text-[2rem] sm:text-4xl">Your first online class is free</h2>
-            <p className="mt-3 text-lg text-white/90 sm:text-xl">
-              Try a live class with Phillipa and see how it feels.
-            </p>
-          </div>
-          <Button href={site.links.freeClass} variant="light" className="w-full shrink-0 sm:w-auto">
-            Book your free class
-          </Button>
-        </div>
-      </section>
+      <CtaBand
+        title="Your first online class is free"
+        text="Try a live class with Phillipa and see how it feels."
+        cta="Book your free class"
+        href={site.links.freeClass}
+      />
     </>
   );
 }

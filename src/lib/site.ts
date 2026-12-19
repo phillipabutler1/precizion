@@ -12,9 +12,7 @@ export const site = {
   links: {
     // TODO: GHL calendar link for the free first online class
     freeClass: "#book-free-class",
-    consultation: "/consultations",
     // TODO: GHL calendar links
-    bookConsultation: "#book-consultation",
     bookClass: "#book-class",
     joinMembership: "#join-membership",
     videoTrial: "#video-trial",
@@ -24,6 +22,7 @@ export const site = {
     retreats: "/retreats",
     about: "/#meet-phillipa",
     contact: "/contact",
+    signIn: "https://member.precizion.co.uk",
     retreatBooking: "https://forms.gle/vutRYwBCEkJy1KgZ8",
     podcast: "https://podcasts.apple.com/gb/podcast/moving-through-menopause/id1517220584",
     spotify: "https://open.spotify.com/show/2mlCdSKHfsPh6gcPzp7JP5",
@@ -85,7 +84,6 @@ export const venues = [
 
 export const nav = [
   { label: "Classes", href: "/classes" },
-  { label: "Consultations", href: "/consultations" },
   { label: "Retreats", href: "/retreats" },
   { label: "Video library", href: "/membership" },
   { label: "Contact", href: "/contact" },

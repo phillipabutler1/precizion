@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [{ source: "/consultations", destination: "/classes", permanent: true }];
+  },
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Button, TextLink } from "@/components/button";
+import { Button } from "@/components/button";
 import { CtaBand, PageHero, PriceCards, Section } from "@/components/page-parts";
 import { FaqList } from "@/components/faq";
 import { Timetable } from "@/components/timetable";
@@ -44,7 +44,7 @@ const prices = [
 const faqs = [
   {
     q: "I've never done Pilates. Can I join?",
-    a: "Yes. Start with Beginner Pilates, where we build the basics slowly. If you have pain, an injury or a medical condition, book a consultation first so Phillipa can make sure classes are right for you.",
+    a: "Yes. Start with Beginner Pilates, where we build the basics slowly. If you have pain, an injury or a medical condition, check with your GP or physiotherapist before you start, and tell Phillipa on your health form so she can adapt the exercises for you.",
   },
   {
     q: "What do I need to do before my first class?",
@@ -88,8 +88,8 @@ export default function ClassesPage() {
           <Timetable />
         </div>
         <p className="mt-6 text-ink-soft">
-          New to Pilates? Start with Beginner Pilates. Managing pain or an injury?{" "}
-          <TextLink href={site.links.consultation}>Book a consultation first</TextLink>.
+          New to Pilates? Start with Beginner Pilates. Managing pain or an injury? Check with your GP or
+          physiotherapist before you start.
         </p>
       </Section>
 

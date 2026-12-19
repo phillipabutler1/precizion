@@ -53,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
-        <div className="h-[84px] bg-ink sm:hidden" aria-hidden="true" />
+        <div className="h-[84px] bg-rose-deep sm:hidden" aria-hidden="true" />
         <MobileCtaBar />
       </body>
     </html>
