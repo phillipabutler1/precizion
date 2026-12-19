@@ -13,6 +13,8 @@
   --color-blush: #fcedf4;
   --color-studio: #e9ebec;
   --color-ink: #3b2230;
+  /* Text on the light pink band: same colour family, passes WCAG AA */
+  --color-wine: #6b1238;
   --color-ink-soft: #6a5260;
   --color-sky: #20a0d0;
 
