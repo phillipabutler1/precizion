@@ -72,6 +72,16 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <a
+            href={site.links.signIn}
+            className="hidden items-center gap-2 rounded-full px-3 py-2 font-semibold transition-colors duration-200 hover:bg-blush hover:text-rose-deep sm:inline-flex"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" strokeLinecap="round" />
+            </svg>
+            Sign in
+          </a>
           <div className="hidden sm:block">
             <Button href={site.links.freeClass} className="min-h-11 px-5 py-2">
               Book your free class
@@ -132,6 +142,16 @@ export function Header() {
                 Start the free 5-Day Reset
               </Button>
             </div>
+            <a
+              href={site.links.signIn}
+              className="mt-6 flex items-center justify-center gap-2 rounded-full bg-blush py-3 font-bold text-rose-deep"
+            >
+              <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" strokeLinecap="round" />
+              </svg>
+              Member sign in
+            </a>
             <p className="mt-8 text-base text-ink-soft">
               <a href={`mailto:${site.contact.email}`} className="underline underline-offset-4">
                 {site.contact.email}

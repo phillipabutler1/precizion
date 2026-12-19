@@ -13,7 +13,7 @@ export default function ContactPage() {
     <>
       <PageHero
         title="Get in touch"
-        intro="Questions about classes, consultations or retreats? Phillipa will get back to you."
+        intro="Questions about classes, the video library or retreats? Phillipa will get back to you."
       >
         <Button href={`mailto:${site.contact.email}`}>Email {site.contact.email}</Button>
         {site.contact.whatsapp && (

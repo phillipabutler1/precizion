@@ -11,7 +11,7 @@ export default function TermsPage() {
   return (
     <LegalPage title="Terms and conditions" updated="September 2025">
       <p>
-        These terms apply when you book a class, consultation, membership, video library subscription or
+        These terms apply when you book a class, membership, video library subscription or
         retreat with {company.name}, registered in England and Wales, company number {company.number},
         registered office {company.office}.
       </p>
@@ -20,7 +20,7 @@ export default function TermsPage() {
       <ul>
         <li>Exercise can be strenuous. Please check with your doctor before starting if you have any concerns about your health.</li>
         <li>Tell us about any health conditions, injuries or changes, so we can adapt exercises for you.</li>
-        <li>Classes and videos are general exercise guidance. For advice about your own condition, book a consultation.</li>
+        <li>Classes and videos are general exercise guidance, not treatment. For advice about your own condition, speak to your GP or physiotherapist.</li>
       </ul>
 
       <h2>Memberships</h2>
@@ -30,12 +30,9 @@ export default function TermsPage() {
         <li>Video library subscriptions renew automatically until you cancel. We&apos;ll give at least 30 days&apos; notice of any price change.</li>
       </ul>
 
-      <h2>Appointments</h2>
+      <h2>If we cancel</h2>
       <ul>
-        <li>Cancel more than 48 hours before: no charge.</li>
-        <li>Cancel 24 to 48 hours before: 50% of the fee.</li>
-        <li>Cancel less than 24 hours before: the full fee.</li>
-        <li>If we have to cancel a session, you&apos;ll get a refund for it.</li>
+        <li>If we have to cancel a class or session you&apos;ve paid for, you&apos;ll get a refund for it.</li>
       </ul>
 
       <h2>Retreats</h2>

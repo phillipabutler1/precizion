@@ -12,7 +12,7 @@ export default function PrivacyPage() {
     <LegalPage title="Privacy policy" updated="December 2026">
       <p>
         This policy explains how {company.name} (&quot;we&quot;) collects and uses your personal information
-        when you use this website, join a class, book a consultation or sign up for our emails.
+        when you use this website, join a class, become a member or sign up for our emails.
       </p>
 
       <h2>Who we are</h2>
@@ -29,13 +29,13 @@ export default function PrivacyPage() {
       <ul>
         <li>Your name, email address and phone number when you sign up, book or contact us.</li>
         <li>Booking and membership details, and a record of payments. Card details are handled by our payment provider and never stored by us.</li>
-        <li>Health information you give us on the registration form or during a consultation, so we can keep you safe and adapt exercises for you.</li>
+        <li>Health information you give us on the registration form, so we can keep you safe and adapt exercises for you.</li>
         <li>Basic technical information, such as your browser type, to keep the website working.</li>
       </ul>
 
       <h2>How we use it</h2>
       <ul>
-        <li>To run your classes, consultations, memberships and retreat bookings.</li>
+        <li>To run your classes, memberships and retreat bookings.</li>
         <li>To keep you safe while you exercise, using any health information you share.</li>
         <li>To send you the 5-Day Reset and occasional emails about movement and our services, if you sign up. You can unsubscribe from any email.</li>
         <li>To meet our legal and professional duties, such as keeping clinical records.</li>
